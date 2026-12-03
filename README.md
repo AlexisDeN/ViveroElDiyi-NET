@@ -1,45 +1,37 @@
-# 🌱 Sistema de Gestión de Vivero — Backend en C# (.NET) & Dapper
+# ViveroElDiyi - Sistema de Gestión de Inventario y Operaciones
 
-![C#](https://img.shields.io/badge/C%23-239120?style=for-the-badge&logo=csharp&logoColor=white)
-![.NET](https://img.shields.io/badge/.NET-512BD4?style=for-the-badge&logo=dotnet&logoColor=white)
-![SQLite](https://img.shields.io/badge/SQLite-003B57?style=for-the-badge&logo=sqlite&logoColor=white)
-![Dapper](https://img.shields.io/badge/ORM-Dapper-CC2927?style=for-the-badge)
+Aplicación de consola desarrollada en C# (.NET) para la administración operativa de un vivero, enfocada en el control de inventario botánico, gestión de clientes y registro de proveedores. Implementa una arquitectura modular orientada a objetos y acceso a datos relacionales mediante el micro-ORM Dapper sobre SQLite.
 
-Aplicación de gestión desarrollada en **C# (.NET)** para administrar las operaciones fundamentales de un vivero (clientes, proveedores e inventario de plantas). Implementa una arquitectura modular orientada a objetos y acceso a datos de alto rendimiento mediante el micro-ORM **Dapper** sobre **SQLite**.
+## Arquitectura y Diseño
 
----
+El proyecto separa las responsabilidades de dominio, acceso a datos y persistencia para facilitar el mantenimiento y la escalabilidad:
 
-## 🚀 Características Principales
+* **Capa de Dominio (`models/`):** Define las entidades principales del sistema (`Cliente`, `Planta`, `Proveedor`) con sus respectivas propiedades y reglas de encapsulamiento.
+* **Capa de Acceso a Datos (`conexion/`):** Centraliza la apertura, gestión y cierre de conexiones hacia el motor SQLite, ejecutando consultas SQL parametrizadas y mapeo objeto-relacional a través de Dapper.
+* **Persistencia (`data/`):** Almacena la base de datos embebida (`bdd.db3`) junto con el script DDL/DML (`bd.sql`) necesario para reconstruir el esquema relacional desde cero.
+* **Capa de Presentación / Control (`Program.cs`):** Gestiona el flujo de interacción por consola, captura de entradas y orquestación de operaciones CRUD.
 
-* **Arquitectura Separada por Capas:** Organización clara entre modelos de dominio (`models/`), capa de acceso y conexión a datos (`conexion/`), scripts/persistencia SQL (`data/`) y lógica principal (`Program.cs`).
-* **Acceso a Datos con Dapper:** Ejecución eficiente de consultas SQL parametrizadas y mapeo directo de entidades relacionales hacia objetos C#.
-* **Persistencia Relacional:** Base de datos embebida en **SQLite** (`bdd.db3`) acompañada de su esquema de creación SQL (`bd.sql`) para fácil replicación.
-* **Gestión de Entidades:** Operaciones CRUD completas para el control de **Plantas**, **Clientes** y **Proveedores**.
-
----
-
-## 🛠️ Stack Tecnológico
+## Stack Tecnológico
 
 * **Lenguaje:** C#
-* **Framework:** .NET 6 / .NET 7
-* **Micro-ORM:** Dapper
-* **Base de Datos:** SQLite (`Microsoft.Data.Sqlite`)
+* **Framework:** .NET 6.0 / 7.0
+* **Acceso a Datos:** Dapper, Microsoft.Data.Sqlite
+* **Motor de Base de Datos:** SQLite 3
 
----
-
-## 📂 Estructura del Proyecto
+## Estructura del Repositorio
 
 ```text
 ViveroElDiyi-NET/
 ├── conexion/
-│   └── conexion.cs          # Configuración y gestión de la cadena de conexión SQLite
+│   └── conexion.cs          # Gestión de cadena de conexión y operaciones con Dapper
 ├── data/
-│   ├── bd.sql               # Script DDL/DML de creación de tablas y estructura
-│   └── bdd.db3              # Base de datos SQLite
+│   ├── bd.sql               # Script SQL de definición de tablas y datos iniciales
+│   ├── bdd.db3              # Archivo de base de datos SQLite
+│   └── bdd.sqbpro           # Proyecto de configuración de esquema (DB Browser for SQLite)
 ├── models/
-│   ├── Cliente.cs           # Entidad y propiedades de Clientes
-│   ├── Planta.cs            # Entidad y propiedades de Plantas
-│   └── Proveedor.cs         # Entidad y propiedades de Proveedores
-├── Program.cs               # Punto de entrada y lógica de ejecución
-├── ViveroElDiyi.csproj      # Configuración de paquetes NuGet y dependencias
-└── ViveroElDiyi.sln         # Archivo de solución de Visual Studio / .NET
+│   ├── Cliente.cs           # Modelo de entidad Cliente
+│   ├── Planta.cs            # Modelo de entidad Planta
+│   └── Proveedor.cs         # Modelo de entidad Proveedor
+├── Program.cs               # Punto de entrada y lógica de control de flujo
+├── ViveroElDiyi.csproj      # Definición del proyecto y referencias de paquetes NuGet
+└── ViveroElDiyi.sln         # Archivo de solución .NET
